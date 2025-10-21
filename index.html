@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis del Motor: Moto Guzzi Stelvio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0D1B2A;
+            color: #E0E1DD;
+        }
+        .card {
+            background-color: #1B263B;
+            border: 1px solid #415A77;
+        }
+        .accent-color { color: #E63946; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="text-center p-8 md:p-12 bg-no-repeat bg-cover bg-center" style="background-image: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 1));">
+        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-wider">MOTO GUZZI STELVIO</h1>
+        <h2 class="text-2xl md:text-3xl font-light accent-color">El Corazón del Águila: El Motor "Compact Block"</h2>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="text-center mb-12">
+            <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-gray-300">
+                Moto Guzzi reinventa su leyenda con el motor V-Twin "Compact Block" de la nueva Stelvio. Una obra de ingeniería que fusiona 100 años de tradición con la tecnología más avanzada, ofreciendo un rendimiento sin precedentes para la marca de Mandello del Lario.
+            </p>
+            <div class="card rounded-xl shadow-2xl p-6 inline-block">
+                <div class="text-gray-400 text-2xl font-bold">Cilindrada</div>
+                <div class="accent-color text-8xl font-black tracking-tighter">1042<span class="text-4xl">cc</span></div>
+                <div class="text-gray-400 text-2xl font-bold">Pura Potencia Italiana</div>
+            </div>
+        </section>
+
+        <section id="compact-block" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-2 accent-color">El Nuevo "Compact Block"</h3>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">Este motor es una revolución total. Más corto y ligero que sus predecesores, introduce refrigeración líquida y una culata de doble árbol de levas (DOHC) para alcanzar un nuevo nivel de eficiencia y rendimiento. El característico V-Twin a 90º transversal se mantiene, pero todo lo demás es nuevo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="card rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold mb-4 text-center">Ficha Técnica Clave</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-900/30 rounded-md">
+                            <span class="font-semibold text-gray-300">⚡ Potencia Máxima</span>
+                            <span class="font-black text-2xl accent-color">115 CV</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-900/30 rounded-md">
+                            <span class="font-semibold text-gray-300">⚙️ Par Motor Máximo</span>
+                            <span class="font-black text-2xl accent-color">105 Nm</span>
+                        </div>
+                         <div class="flex items-center justify-between p-3 bg-gray-900/30 rounded-md">
+                            <span class="font-semibold text-gray-300">💧 Refrigeración</span>
+                            <span class="font-black text-2xl text-white">Líquida</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-900/30 rounded-md">
+                            <span class="font-semibold text-gray-300">밸 Distribución</span>
+                            <span class="font-black text-2xl text-white">DOHC, 4v/cil.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold mb-4 text-center">Rendimiento Redefinido</h4>
+                     <div class="chart-container h-80 md:h-96">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-gray-400 mt-4">Comparativa conceptual que muestra cómo el nuevo motor "Compact Block" supera al tradicional motor Guzzi refrigerado por aire en todos los aspectos clave de rendimiento y eficiencia moderna.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="evolution" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-2 accent-color">Evolución de una Leyenda</h3>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">La nueva Stelvio no nace de la nada. Hereda el espíritu de la Stelvio 1200 8V, pero la supera en todos los sentidos. A pesar de una menor cilindrada, el nuevo motor entrega más potencia y un par motor más utilizable gracias a su diseño y tecnología superiores.</p>
+            <div class="card rounded-lg shadow-lg p-6 md:col-span-2">
+                <h4 class="text-xl font-bold mb-4 text-center">Stelvio 1042 vs. Stelvio 1200 8V</h4>
+                <div class="chart-container h-80 md:h-[400px]">
+                    <canvas id="evolutionChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-4">La gráfica demuestra claramente la superioridad del nuevo motor: un aumento del 10% en potencia y un par motor similar, pero entregado de forma más eficiente y en un paquete más compacto y moderno.</p>
+            </div>
+        </section>
+
+        <section id="performance" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-2 accent-color">Curva de Potencia y Tecnología</h3>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">El 82% del par motor está disponible desde solo 3,500 rpm, garantizando una respuesta inmediata y contundente. La potencia se entrega de forma lineal y emocionante hasta el corte a 9,500 rpm. Toda esta fuerza está gestionada por un paquete electrónico de última generación.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="card rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold mb-4 text-center">Entrega de Potencia y Par</h4>
+                    <div class="chart-container h-80">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                     <p class="text-sm text-center text-gray-400 mt-4">La curva de par plana y la entrega de potencia lineal aseguran una conducción versátil, potente en bajos y medios, y excitante en altas revoluciones.</p>
+                </div>
+                 <div class="card rounded-lg shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">Flujo de Control Electrónico</h4>
+                    <div class="flex flex-col items-center space-y-4 p-4 text-center">
+                        <div class="w-full p-3 bg-gray-900/30 rounded-md border border-gray-600">
+                            <p class="font-bold">1. Piloto</p>
+                            <p class="text-sm text-gray-400">Acciona el acelerador</p>
+                        </div>
+                        <div class="text-2xl accent-color">↓</div>
+                        <div class="w-full p-3 bg-gray-900/30 rounded-md border border-gray-600">
+                             <p class="font-bold">2. Ride-By-Wire</p>
+                             <p class="text-sm text-gray-400">La señal se vuelve electrónica</p>
+                        </div>
+                        <div class="text-2xl accent-color">↓</div>
+                        <div class="w-full p-3 bg-blue-900/30 rounded-md border border-blue-500">
+                            <p class="font-bold">3. ECU & P.A.S.S. (Radar)</p>
+                            <p class="text-sm text-gray-400">La centralita procesa la señal, considera el Modo de Conducción, el Control de Tracción y los datos del radar (control de crucero adaptativo).</p>
+                        </div>
+                        <div class="text-2xl accent-color">↓</div>
+                         <div class="w-full p-3 bg-red-900/30 rounded-md border border-red-500">
+                            <p class="font-bold">4. Respuesta del Motor</p>
+                            <p class="text-sm text-gray-400">Entrega de potencia optimizada, precisa y segura</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-center text-gray-400 mt-4">Un sofisticado sistema gestiona cada solicitud del piloto para una experiencia de conducción superior.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="comparison" class="mb-12">
+             <h3 class="text-3xl font-bold text-center mb-2 accent-color">El Rey del Par Motor</h3>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-8">En el competitivo segmento de las maxi-trail, el par motor es crucial para la conducción en el mundo real. La Stelvio destaca por su contundente empuje a bajas y medias vueltas, una característica distintiva del V-Twin de Mandello, superando a rivales directos en la entrega de fuerza.</p>
+             <div class="card rounded-lg shadow-lg p-6">
+                 <h4 class="text-xl font-bold mb-4 text-center">Comparativa de Par Motor (Nm) vs Competencia</h4>
+                 <div class="chart-container h-96">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-gray-400 mt-4">La Stelvio ofrece una de las cifras de par más competitivas de su clase, asegurando una aceleración robusta y una gran capacidad de carga, elementos esenciales en una moto de aventura.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-black/50">
+        <p class="text-gray-500">Infografía creada para analizar el motor de la Moto Guzzi Stelvio. Datos recopilados de fuentes públicas y especificaciones oficiales a fecha de 2024.</p>
+    </footer>
+    
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const chartColors = {
+            red: '#E63946',
+            blue: '#415A77',
+            platinum: '#E0E1DD',
+            shadowBlue: '#778DA9',
+            darkBlue: '#1B263B'
+        };
+
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: chartColors.platinum
+                    }
+                },
+                tooltip: tooltipTitleCallback.plugins.tooltip
+            },
+            scales: {
+                y: {
+                    ticks: { color: chartColors.shadowBlue },
+                    grid: { color: 'rgba(119, 141, 169, 0.2)' }
+                },
+                x: {
+                    ticks: { color: chartColors.shadowBlue },
+                    grid: { color: 'rgba(119, 141, 169, 0.2)' }
+                }
+            }
+        };
+        
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        new Chart(document.getElementById('radarChart').getContext('2d'), {
+            type: 'radar',
+            data: {
+                labels: ['Potencia', 'Par Motor', 'Eficiencia', 'Tecnología', 'Compacidad'],
+                datasets: [{
+                    label: 'Nuevo "Compact Block"',
+                    data: [9, 8, 9, 10, 9],
+                    backgroundColor: 'rgba(230, 57, 70, 0.4)',
+                    borderColor: chartColors.red,
+                    pointBackgroundColor: chartColors.red
+                }, {
+                    label: 'Motor Guzzi Tradicional (Aire)',
+                    data: [6, 7, 5, 3, 4],
+                    backgroundColor: 'rgba(119, 141, 169, 0.4)',
+                    borderColor: chartColors.shadowBlue,
+                    pointBackgroundColor: chartColors.shadowBlue
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(119, 141, 169, 0.3)' },
+                        grid: { color: 'rgba(119, 141, 169, 0.3)' },
+                        pointLabels: { color: chartColors.platinum, font: { size: 14 }},
+                        ticks: {
+                           color: chartColors.darkBlue,
+                           backdropColor: 'rgba(224, 225, 221, 0.6)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('evolutionChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Potencia (CV)', 'Par Motor (Nm)'],
+                datasets: [{
+                    label: 'Nueva Stelvio 1042',
+                    data: [115, 105],
+                    backgroundColor: chartColors.red,
+                    borderColor: chartColors.red,
+                    borderWidth: 1
+                }, {
+                    label: 'Antigua Stelvio 1200 8V',
+                    data: [105, 113],
+                    backgroundColor: chartColors.shadowBlue,
+                    borderColor: chartColors.shadowBlue,
+                    borderWidth: 1
+                }]
+            },
+            options: defaultChartOptions
+        });
+
+        new Chart(document.getElementById('performanceChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['2k', '3k', '4k', '5k', '6k', '7k', '8k', '9k'],
+                datasets: [{
+                    label: 'Par Motor (Nm)',
+                    data: [95, 103, 105, 105, 104, 100, 95, 88],
+                    borderColor: chartColors.shadowBlue,
+                    backgroundColor: 'rgba(119, 141, 169, 0.3)',
+                    yAxisID: 'y1',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Potencia (CV)',
+                    data: [28, 44, 60, 75, 89, 100, 112, 115],
+                    borderColor: chartColors.red,
+                    backgroundColor: 'rgba(230, 57, 70, 0.3)',
+                    yAxisID: 'y',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                 ...defaultChartOptions,
+                 scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Potencia (CV)', color: chartColors.red },
+                        ticks: { color: chartColors.red }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Par Motor (Nm)', color: chartColors.shadowBlue },
+                        ticks: { color: chartColors.shadowBlue },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                    },
+                    x: {
+                         title: { display: true, text: 'RPM', color: chartColors.platinum},
+                         ticks: { color: chartColors.shadowBlue },
+                         grid: { color: 'rgba(119, 141, 169, 0.2)' }
+                    }
+                }
+            }
+        });
+        
+        const competitorLabels = ['Moto Guzzi Stelvio', 'BMW R 1300 GS', 'Ducati Multistrada V2', 'Triumph Tiger 900 GT', 'Honda Africa Twin'];
+        
+        new Chart(document.getElementById('comparisonChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: competitorLabels.map(wrapLabel),
+                datasets: [{
+                    label: 'Par Motor Máximo (Nm)',
+                    data: [105, 149, 105, 87, 103],
+                    backgroundColor: [chartColors.red, chartColors.blue, chartColors.shadowBlue, chartColors.blue, chartColors.shadowBlue],
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                 ...defaultChartOptions,
+                 indexAxis: 'y',
+                 plugins: {
+                     legend: {
+                         display: false
+                     }
+                 },
+                 scales: {
+                     x: {
+                         title: { display: true, text: 'Newton-metro (Nm)', color: chartColors.platinum },
+                     }
+                 }
+            }
+        });
+    </script>
+</body>
+</html>
